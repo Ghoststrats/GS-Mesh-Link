@@ -1,21 +1,28 @@
-# GS Mesh Link V1
+# GS Mesh Link v1.2
 
 ![GS Mesh Link V1 desktop workspace in demo mode](./gs-mesh-link-v1.png)
 
 GS Mesh Link is a local-first desktop app for **Meshtastic, MeshCore, and Reticulum**. It brings messages, connection status, and last-reported radio positions into one workspace. You can keep more than one network connected at the same time, but they stay separate: a message on one network is **not** automatically repeated on another.
 
-**V1 is a pre-release.** Start with USB for radios and Local Wi-Fi / Ethernet for Reticulum. You can try **See Demo** without connecting any hardware.
+**v1.2 is the current desktop release.** Start with USB for radios and Local Wi-Fi / Ethernet for Reticulum. You can try **See Demo** without connecting any hardware.
+
+## What's new in v1.2
+
+- **Meshtastic direct replies:** Open **DMs** and click **Reply** on an incoming Meshtastic DM. The reply uses the original sender, original channel, and same radio. If Mesh Link can't resolve that route, the send stops; it never falls back to broadcast. A radio submission is not a delivery receipt.
+- **Easier RNode setup on Windows:** Choose a paired Bluetooth LE device instead of typing its name or MAC. Manual entry is still available. Copy MHz and kHz from Sideband into the radio profile converter, review the settings, and confirm before connecting. RNode operation is still experimental.
+- **Four optional Comms Desk backdrops:** Signal Fade, Violet Server Room, Deep Water, and Dusk Contours. Choose one in **Appearance → Chat backdrop**. The default remains Mountain Ghost and existing selections are preserved.
+- **Windows and Linux x64 packages:** The Windows direct-reply workflow worked on real radios in testing. Both Linux packages passed a launch and offline asset check; physical Linux radio and the new Windows RNode picker still need hardware verification.
 
 ## Download and install
 
-Get the files from the [official V1 GitHub release](https://github.com/Ghoststrats/GS-Mesh-Link/releases/tag/v1). All V1 desktop downloads are **x64**, not ARM.
+Get the files from the [official v1.2 GitHub release](https://github.com/Ghoststrats/GS-Mesh-Link/releases/tag/v1.2). All v1.2 desktop downloads are **x64**, not ARM.
 
 | Platform | Pick this file | How to start |
 | --- | --- | --- |
-| Windows 10/11 | `GS-Mesh-Link-V1-Windows-x64-Setup.exe` | Installs the app and adds Windows shortcuts. |
-| Windows, no install | `GS-Mesh-Link-V1-Windows-x64-Portable.exe` | Run it from your download folder. Close any other Mesh Link copy first. |
-| Debian / Ubuntu | `GS-Mesh-Link-V1-Linux-amd64.deb` | Open it in your software installer, or run `sudo apt install ./GS-Mesh-Link-V1-Linux-amd64.deb` from the download folder. Launch **GS Mesh Link** from the app menu. Debian packaging was checked; Ubuntu was not directly tested. |
-| Other x64 desktop Linux | `GS-Mesh-Link-V1-Linux-x64.tar.gz` | Extract it and run `./gs-mesh-link` inside the extracted folder. No installer or administrator access is required. |
+| Windows 10/11 | `GS-Mesh-Link-v1.2-Windows-x64-Setup.exe` | Installs the app and adds Windows shortcuts. |
+| Windows, no install | `GS-Mesh-Link-v1.2-Windows-x64-Portable.exe` | Run it from your download folder. Close any other Mesh Link copy first. |
+| Debian / Ubuntu | `GS-Mesh-Link-v1.2-Linux-amd64.deb` | Open it in your software installer, or run `sudo apt install ./GS-Mesh-Link-v1.2-Linux-amd64.deb` from the download folder. Launch **GS Mesh Link** from the app menu. Debian packaging was checked; Ubuntu was not directly tested. |
+| Other x64 desktop Linux | `GS-Mesh-Link-v1.2-Linux-x64.tar.gz` | Extract it and run `./gs-mesh-link` inside the extracted folder. No installer or administrator access is required. |
 
 The app opens in a dedicated window using a compatible browser. On Linux, use a Chromium-based browser such as Chromium, Chrome, Edge, or Brave. A browser account isn't required. The Windows EXEs are unsigned. Use the official release and compare the download against its platform's SHA-256 file before running it. Don't ignore an unexpected security warning or use a copy from an unknown mirror.
 
@@ -53,11 +60,11 @@ If automatic discovery doesn't work, start the **Direct LAN** listener in Mesh L
 
 ### RNode Radio Beta (optional)
 
-Reticulum over an RNode is separate from local networking and remains experimental. Use **Advanced Connect** with a profile you have already verified for your hardware and region. GS Mesh Link does not flash your radio or automatically select an RF profile. Compatible peers need matching radio parameters. There is no universal U.S. or worldwide preset. If you're not sure whether a profile is authorized, leave Radio Beta off and use the local network option.
+Reticulum over an RNode is separate from local networking and remains experimental. On Windows, pair your RNode in Windows Bluetooth settings, then use **Radio Beta → Bluetooth RNode** to select it. Use **Open radio profile** to copy the values from Sideband or enter your verified settings. The list is the Windows paired BLE inventory; it may show devices that aren't RNodes. On Linux, use manual Bluetooth entry where supported or start with USB. GS Mesh Link does not flash your radio or automatically select an RF profile. Compatible peers need matching radio parameters. There is no universal U.S. or worldwide preset. If you're not sure whether a profile is authorized, leave Radio Beta off and use the local network option.
 
 ## Chat, broadcasts, and map
 
-- **Send and reply:** The feed labels which network carried each message. Before you send, check **Send via** and the destination. On a Reticulum incoming message, **Reply** tries to use a verified return route without displaying the long sender address by default. If no route can be verified, don't assume the reply went out.
+- **Send and reply:** The feed labels which network carried each message. Before you send, check **Send via** and the destination. On an incoming Meshtastic DM, **Reply** targets the original sender. On a Reticulum incoming message, **Reply** tries to use a verified return route without displaying the long sender address by default. If no route can be verified, don't assume the reply went out.
 - **Delivery status:** Reticulum shows **Pending**, **Delivered**, **Failed**, or **Unconfirmed**. **Delivered** means the app received a protocol receipt, not that the person read it. **Unconfirmed** means the app couldn't verify what happened. For radio traffic, app submission alone doesn't prove another radio received it.
 - **OmniLink Broadcast:** This is an explicit public send, not a bridge. After you confirm, it submits one copy to each selected public Meshtastic or MeshCore radio channel, with one channel per radio. Reticulum is skipped; it uses direct LXMF in this build. There is no automatic forwarding or retry. Don't put private information on public channels.
 - **Offline map:** Green pins are Meshtastic; blue pins are MeshCore. A pin is the **last position reported by the node**, not live tracking. Dim pins are last known, not a fresh fix. A node without reported coordinates won't appear as a pin. Reticulum chats don't create map pins.
@@ -88,11 +95,12 @@ Official references: [FCC equipment authorization search](https://apps.fcc.gov/o
 
 - Local-first does not mean anonymous. Treat public radio traffic, node names, announcements, and shared positions as information other people may see. Review any exports, screenshots, or logs before sharing. Remove private messages, node IDs, addresses, locations, and identity keys.
 - Settings and Reticulum data are stored locally. On Windows, the portable EXE also uses `%LOCALAPPDATA%\GS Mesh`. On Linux, settings normally live in `~/.config/gs-mesh-link` or under `$XDG_CONFIG_HOME`. Back up your Reticulum identity privately, not in an issue report.
-- The Windows Bluetooth reconnect patch passed simulated tests. Physical Windows reconnect and physical Linux radio tests are not yet verified. Reticulum image and prerecorded audio controls are experimental; V1 does not include live calls or in-app voice recording.
+- The Windows Bluetooth reconnect patch passed simulated tests. Physical Windows reconnect and physical Linux radio tests are not yet verified. Reticulum image and prerecorded audio controls are experimental; v1.2 does not include live calls or in-app voice recording.
 - **Not for emergency or life-safety reliance.** Delivery and range are not guaranteed. Use an established emergency communications method where available.
 
 ## Source, notices, and bug reports
 
-Use the **attached Windows or Linux Source ZIP** on the [V1 release page](https://github.com/Ghoststrats/GS-Mesh-Link/releases/tag/v1), not GitHub's automatically generated source archives. The Windows archive includes the Windows build instructions and bundled runtime materials; use the Linux source for Linux builds. See the included build guides, third-party notices, and map attributions.
+Use the **matching v1.2 Source ZIP** on the [v1.2 release page](https://github.com/Ghoststrats/GS-Mesh-Link/releases/tag/v1.2), not GitHub's automatically generated source archives. The Windows archive includes the Windows build instructions and bundled runtime materials; use the Linux source for Linux builds. See the included build guides, third-party notices, and map attributions.
 
 For a useful [issue report](https://github.com/Ghoststrats/GS-Mesh-Link/issues), include the app version, OS, radio model and firmware, USB or Bluetooth, what you expected, and the exact error with private information removed. If the problem is reconnect or delivery, say what a second device actually received.
+
